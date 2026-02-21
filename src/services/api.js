@@ -77,7 +77,13 @@ export const sendResetCode = async (email) => {
     type: 'email',
     destination: email,
   });
-  return response.data;
+
+  // 后端会实际发送邮件，返回 success: true
+  if (response.success) {
+    return { success: true, message: response.message };
+  } else {
+    throw new Error(response.message || '发送验证码失败');
+  }
 };
 
 // 找回密码 - 重置密码
